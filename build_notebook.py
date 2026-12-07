@@ -262,6 +262,13 @@ table = [[prem.dec_o.sum(), len(prem) - prem.dec_o.sum()], [der.dec_o.sum(), len
 p_val = stats.chi2_contingency(table)[1]
 print(f"Premier rendez-vous : {prem.dec_o.mean():.1%} de oui — dernier : {der.dec_o.mean():.1%} — test du χ² : p = {p_val:.2f}")
 
+# Chaque participant est dans les deux groupes : test apparié de McNemar (exact)
+paire = pd.concat([prem.set_index("iid").dec_o.rename("premier"), der.set_index("iid").dec_o.rename("dernier")], axis=1).dropna()
+b = int(((paire.premier == 1) & (paire.dernier == 0)).sum())
+c = int(((paire.premier == 0) & (paire.dernier == 1)).sum())
+p_mcnemar = stats.binomtest(b, b + c, 0.5).pvalue
+print(f"Test apparié de McNemar ({len(paire)} participants, {b} et {c} paires discordantes) : p = {p_mcnemar:.2f}")
+
 df["position"] = (df.order - 1) / (dernier - 1).replace(0, 1)
 df["moment"] = pd.cut(df.position, [-0.01, 0.2, 0.4, 0.6, 0.8, 1], labels=["0-20 %", "20-40 %", "40-60 %", "60-80 %", "80-100 %"])
 t_pos = df.groupby("moment", observed=True).dec_o.mean() * 100
@@ -271,7 +278,7 @@ plt.show()
 """)
 
 md("""
-**Lecture.** Le premier rendez-vous reçoit un peu plus de oui (49 %) que le dernier (45 %), mais **l'écart n'est pas significatif** (p ≈ 0,23, sur 551 participants). Sur l'ensemble de la soirée, le taux reste entre 40 et 43 %. **Le moment du rendez-vous n'a pas d'effet démontrable** : rien à exploiter de ce côté.
+**Lecture.** Le premier rendez-vous reçoit un peu plus de oui (49 %) que le dernier (45 %), mais **l'écart n'est pas significatif** : p ≈ 0,23 au test du χ². Comme chaque participant figure dans les deux groupes, les observations ne sont pas indépendantes : le test adapté est le **test apparié de McNemar**, qui donne p ≈ 0,20 sur 551 participants. Même conclusion. Sur l'ensemble de la soirée, le taux reste entre 40 et 43 %. **Le moment du rendez-vous n'a pas d'effet démontrable** : rien à exploiter de ce côté.
 """)
 
 md("""
