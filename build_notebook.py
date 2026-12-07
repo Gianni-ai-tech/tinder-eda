@@ -80,7 +80,7 @@ vue
 """)
 
 md("""
-**Lecture.** 42 % des rendez-vous se terminent par un « oui », mais seuls **16,5 % aboutissent à un match** : il faut que les deux soient d'accord. Les hommes disent oui plus souvent (47 %) que les femmes (37 %) : **les femmes sont plus sélectives**, ce sont souvent elles qui décident du match.
+**Lecture.** 42 % des rendez-vous se terminent par un « oui », mais seuls **16,5 % aboutissent à un match** : il faut que les deux soient d'accord. Les hommes disent oui plus souvent (47 %) que les femmes (37 %) : **les femmes sont plus sélectives**, quand un seul des deux dit non, c'est la femme 6 fois sur 10 (1 296 rendez-vous contre 839).
 """)
 
 md("## 3. Les notes données à ceux qui reçoivent un oui")
@@ -291,7 +291,7 @@ md("""
 | L'humour compte autant que les intérêts communs | coefficient ≈ 0,5 | Encourager une bio qui montre la personnalité |
 | Ce qu'on déclare ≠ ce qu'on choisit | femmes : intelligence 1re déclarée, 4e réelle | Apprendre les préférences des swipes, pas du questionnaire |
 | L'origine commune ne joue presque pas | 41 % contre 43 % | Ne pas la mettre en avant, sauf pour qui la déclare importante |
-| Les femmes sont plus sélectives | 37 % de oui contre 47 % | Optimiser d'abord la satisfaction des femmes, qui décident du match |
+| Les femmes sont plus sélectives | 37 % de oui contre 47 % | Optimiser d'abord la satisfaction des femmes : quand un seul dit non, c'est elle 6 fois sur 10 |
 | Le moment du rendez-vous ne compte pas | p ≈ 0,23 | Pas de levier ici |
 
 **Limites.** Données de 2002-2004, étudiants de Columbia (âge médian 26 ans), rendez-vous en face à face : les résultats sont à valider sur les données réelles de l'application. Les notes sont subjectives et influencées par l'impression générale (effet de halo).
