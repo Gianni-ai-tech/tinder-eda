@@ -1,6 +1,6 @@
 # Tinder – Qu'est-ce qui donne envie d'un second rendez-vous ? (Jedha CDSD, bloc 2)
 
-Analyse exploratoire, descriptive et inférentielle d'une expérience de speed dating (8 378 décisions individuelles, soit 4 184 rendez-vous vus des deux côtés, 551 participants, 2002-2004) pour comprendre ce qui fait dire « oui » à un second rendez-vous.
+Analyse exploratoire, descriptive et inférentielle d'une expérience de speed dating (8 378 décisions individuelles : 4 184 rendez-vous vus des deux côtés plus 10 décisions sans partenaire identifié, 551 participants, 2002-2004) pour comprendre ce qui fait dire « oui » à un second rendez-vous.
 
 ## Fichiers
 - `tinder_eda.ipynb` : notebook exécuté (statistiques descriptives, visualisations, régressions logistiques, tests du χ² et corrélations, interprétations).
